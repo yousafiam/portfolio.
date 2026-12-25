@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Muhammad Yousaf Portfolio</title>
+<meta name="claude:search" content="Space-themed portfolio of Muhammad Yousaf, IT specialist. Animated stars follow the mouse, and a star playground page lets visitors pull, push, burst and reshape stars.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@600;900&family=Exo+2:wght@400;600&display=swap">
+<style>
+/* Layout: fixed star canvas behind two views (home, playground) */
+:root{color-scheme:dark;--bg:#050617;--fg:#eef0ff;--mute:#a9aed6;--cyan:#4de8ff;--pink:#ff5fd2;--gold:#ffd36b;--panel:rgba(20,23,60,.55);--line:rgba(140,160,255,.25);
+--display:'Orbitron',system-ui,sans-serif;--body:'Exo 2',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--body);overflow-x:hidden}
+canvas{display:block}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:18px 60px}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.logo{font:900 20px var(--display);color:var(--cyan)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+a,button{font:600 14px var(--body);color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:30px;padding:9px 16px;cursor:pointer;transition:.25s}
+a:hover,button:hover,button[aria-pressed=true]{border-color:var(--cyan);box-shadow:0 0 18px rgba(77,232,255,.55);transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{padding:clamp(60px,12vw,130px) 0 70px;text-align:center}
+h1{font:900 clamp(34px,8.5vw,80px)/1.1 var(--display);margin:0 0 16px;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink),var(--cyan));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.role{font:600 clamp(16px,3vw,22px) var(--display);color:var(--gold);min-height:1.7em}
+.sub{color:var(--mute);max-width:56ch;margin:14px auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta a.main{background:linear-gradient(90deg,#2b6dff,#b23bd9);border:0}
+h2{font:900 clamp(22px,4vw,32px) var(--display);margin:70px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px);transition:transform .15s,border-color .3s}
+.card:hover{border-color:var(--pink)}
+.card h3{margin:0 0 8px;font:600 17px var(--display);color:var(--cyan)}
+.card p{margin:0;color:var(--mute)}
+.mail{font:600 clamp(15px,4.4vw,24px) var(--body);user-select:all;overflow-wrap:anywhere;display:block;margin-bottom:14px}
+footer{margin-top:60px;color:var(--mute);text-align:center;font-size:14px}
+#play h1{font:400 clamp(30px,7vw,60px)/1.2 'Audiowide',var(--display);filter:drop-shadow(0 0 14px rgba(77,232,255,.7))}
+#play button,#visitor{font-family:'Audiowide',var(--display);font-weight:400;letter-spacing:.03em}
+.hello{font-family:'Audiowide',var(--display)}
+#play{text-align:center;padding-top:30px}
+.stage{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(90,60,200,.35),rgba(5,6,23,.6) 70%);margin-top:16px}
+#nameform{margin-top:14px}
+#visitor{font:600 16px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--cyan);border-radius:30px;padding:9px 18px;width:min(280px,100%)}
+.hello{color:var(--gold);margin:8px 0 0;min-height:1.65em;overflow-wrap:anywhere}
+#game{width:100%;height:min(65vh,600px);min-height:360px;touch-action:none;cursor:crosshair}
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><span class="logo">MY ✦</span><div class="links">
+<a href="#home">Home</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#playground">Star playground</a>
+</div></nav>
+
+<main id="home">
+<header>
+<h1>Muhammad Yousaf</h1>
+<div class="role" id="role">Information Technology Specialist</div>
+<p class="sub">IT specialist from Rahim Yar Khan and student of The Islamia University of Bahawalpur, working across technology, editing, voiceover and management.</p>
+<div class="cta"><a class="main" href="#playground">Play with the stars</a><a href="#contact">Contact me</a></div>
+</header>
+
+<section id="skills"><h2>My skills</h2><div class="grid">
+<article class="card"><h3>Information technology</h3><p>Hands-on skill across many IT-related tasks.</p></article>
+<article class="card"><h3>Languages</h3><p>Comfortable working in several languages.</p></article>
+<article class="card"><h3>Editing</h3><p>Shaping raw material into clean, finished content.</p></article>
+<article class="card"><h3>Voiceover</h3><p>Giving content a clear voice.</p></article>
+<article class="card"><h3>Management</h3><p>Organising work and keeping it moving.</p></article>
+</div></section>
+
+<section id="about"><h2>About me</h2><div class="grid">
+<article class="card"><h3>Education</h3><p>Student at The Islamia University of Bahawalpur (IUB).</p></article>
+<article class="card"><h3>Location</h3><p>Rahim Yar Khan, Punjab, Pakistan.</p></article>
+</div></section>
+
+<section id="contact"><h2>Contact</h2><div class="card">
+<span class="mail" id="mail">iamyousaf744@gmail.com</span>
+<button id="copy" type="button">Copy email</button>
+</div></section>
+<footer>Muhammad Yousaf · Rahim Yar Khan</footer>
+</main>
+
+<section id="play" hidden>
+<h1>Star playground</h1>
+<p class="sub">Move your cursor or finger through the stars. Click or tap to make a burst.</p>
+<div class="cta" id="modes">
+<button type="button" data-m="pull" aria-pressed="true">Pull</button>
+<button type="button" data-m="push" aria-pressed="false">Push</button>
+<button type="button" data-m="swirl" aria-pressed="false">Swirl</button>
+<button type="button" data-m="name" aria-pressed="false">Spell Yousaf</button>
+</div>
+<form id="nameform" class="cta">
+<input id="visitor" type="text" maxlength="20" placeholder="Write your name" aria-label="Your name" autocomplete="off" dir="auto">
+<button type="submit">Show my name in stars</button>
+</form>
+<p class="hello" id="hello" aria-live="polite"></p>
+<div class="stage"><canvas id="game" aria-label="Interactive stars"></canvas></div>
+</section>
+</div>
+
+<script>
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a), COL=['#ffffff','#4de8ff','#ff5fd2','#ffd36b','#9db4ff'];
+const pick=()=>COL[Math.random()*COL.length|0];
+function fit(c){const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w,h}}
+function dot(x,px,py,r,col,a){x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+
+/* background sky: layered depth, glow, milky way, mouse and scroll parallax */
+const sky=document.getElementById('sky');let S,stars=[],milky,shoot=null,mx=0,my=0,cx=0,cy=0,px=-999,py=-999,sc=scrollY,vel=0;
+const glow={};
+for(const c of COL){const g=document.createElement('canvas');g.width=g.height=64;const x=g.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.12,c);r.addColorStop(.3,c+'55');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,64,64);glow[c]=g}
+function star(x,px,py,r,c,a){x.globalAlpha=a;x.drawImage(glow[c],px-r*4,py-r*4,r*8,r*8)}
+const tint=()=>Math.random()<.65?'#ffffff':pick();
+function initSky(){S=fit(sky);const{w,h}=S,n=Math.min(1600,w*h/800|0);
+stars=Array.from({length:n},(_,i)=>{const big=i%40===0,z=big?R(.7,1):Math.pow(Math.random(),2.2)*.8+.1;return{x:R(0,w),y:R(0,h),z,r:big?R(2,3):.4+z*1.3,big,c:tint(),p:R(0,7),f:R(300,900)}});
+milky=document.createElement('canvas');milky.width=w;milky.height=h;const m=milky.getContext('2d'),L=Math.hypot(w,h);
+m.translate(w/2,h/2);m.rotate(-.6);
+for(let i=0;i<28;i++){const X=R(-L/2,L/2),Y=R(-60,60),r=R(60,180),g=m.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,['rgba(90,80,210,.09)','rgba(180,70,190,.06)','rgba(60,150,220,.07)'][i%3]);g.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=g;m.fillRect(X-r,Y-r,r*2,r*2)}
+m.fillStyle='#dfe4ff';for(let i=0;i<n*2;i++){m.globalAlpha=R(.15,.6);m.fillRect(R(-L/2,L/2),(Math.random()+Math.random()+Math.random()-1.5)*110,1,1)}}
+function drawSky(t){const{x,w,h}=S;x.clearRect(0,0,w,h);cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
+const before=sc;sc+=(scrollY-sc)*.12;vel=calm?0:sc-before;const off=calm?0:sc,near=[];
+x.globalAlpha=1;x.drawImage(milky,-cx*20,-cy*20,w,h);
+for(const s of stars){if(!calm){s.y+=s.z*.18;if(s.y>h)s.y-=h}
+const X=((s.x-cx*s.z*120)%w+w)%w,Y=((s.y-cy*s.z*120-off*s.z*.7)%h+h)%h,a=calm?.9:.7+.3*Math.sin(t/s.f+s.p);
+const tail=vel*s.z*4;
+if(Math.abs(tail)>3){x.globalAlpha=a*.7;x.strokeStyle=s.c;x.lineWidth=s.r;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+Math.max(-70,Math.min(70,tail)));x.stroke()}
+if(s.r>1)star(x,X,Y,s.r,s.c,a);else dot(x,X,Y,s.r,s.c,a);
+if(s.big){x.globalAlpha=a*.5;x.fillStyle=s.c;x.fillRect(X-s.r*5,Y-.5,s.r*10,1);x.fillRect(X-.5,Y-s.r*5,1,s.r*10)}
+if(Math.hypot(X-px,Y-py)<110)near.push([X,Y])}
+x.lineWidth=1;x.strokeStyle='#4de8ff';for(const[X,Y]of near){x.globalAlpha=(1-Math.hypot(X-px,Y-py)/110)*.45;x.beginPath();x.moveTo(px,py);x.lineTo(X,Y);x.stroke()}
+if(!calm){if(!shoot&&Math.random()<.015)shoot={x:R(0,w),y:R(0,h/2),l:1};
+if(shoot){const g=x.createLinearGradient(shoot.x,shoot.y,shoot.x-140,shoot.y-58);g.addColorStop(0,'#fff');g.addColorStop(1,'transparent');x.globalAlpha=shoot.l;x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(shoot.x,shoot.y);x.lineTo(shoot.x-140,shoot.y-58);x.stroke();x.lineWidth=1;shoot.x+=12;shoot.y+=5;shoot.l-=.018;if(shoot.l<=0)shoot=null}}
+x.globalAlpha=1}
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!calm){mx=px/innerWidth-.5;my=py/innerHeight-.5}});
+
+/* playground */
+const game=document.getElementById('game');let G,P=[],mode='pull',ptr=null,word='YOUSAF';
+function initGame(){G=fit(game);const n=Math.min(1100,Math.max(600,G.w*G.h/500|0));P=Array.from({length:n},()=>{const a=R(0,7),r=Math.sqrt(Math.random())*Math.min(G.w,G.h)*.3,hx=G.w/2+Math.cos(a)*r,hy=G.h/2+Math.sin(a)*r;return{x:hx,y:hy,hx,hy,ox:hx,oy:hy,vx:0,vy:0,r:R(.8,2.2),c:pick()}});if(mode==='name')spell()}
+function spell(){const c=document.createElement('canvas');c.width=G.w|0;c.height=G.h|0;const x=c.getContext('2d');x.font='400 100px Audiowide,sans-serif';const fs=Math.min(G.h*.3,100*G.w*.9/x.measureText(word).width);x.font=`400 ${fs}px Audiowide,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(word,G.w/2,G.h/2);
+const step=fs<70?2:4,d=x.getImageData(0,0,c.width,c.height).data,pts=[];for(let y=0;y<c.height;y+=step)for(let i=0;i<c.width;i+=step)if(d[(y*c.width+i)*4+3]>128)pts.push([i,y]);
+if(!pts.length)return;P.forEach((p,i)=>{const q=pts[Math.floor(i*pts.length/P.length)];p.hx=q[0];p.hy=q[1]})}
+function drawGame(){const{x,w,h}=G;x.clearRect(0,0,w,h);
+for(const p of P){const k=mode==='name'?.02:.004;p.vx+=(p.hx-p.x)*k;p.vy+=(p.hy-p.y)*k;
+if(ptr){const dx=ptr.x-p.x,dy=ptr.y-p.y,d=Math.hypot(dx,dy)||1,range=mode==='name'?80:190;
+if(d<range){const f=(1-d/range),ux=dx/d,uy=dy/d;
+if(mode==='pull'){p.vx+=ux*f*1.6;p.vy+=uy*f*1.6}else if(mode==='swirl'){p.vx+=(-uy*1.8+ux*.5)*f;p.vy+=(ux*1.8+uy*.5)*f}else{p.vx-=ux*f*4;p.vy-=uy*f*4}}}
+p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;
+const sp=Math.min(Math.hypot(p.vx,p.vy)/8,1),sm=mode==='name'&&w<600?.6:1;star(x,p.x,p.y,(p.r+sp)*sm,p.c,.85+sp*.15)}
+x.globalAlpha=1}
+const at=e=>{const b=game.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+game.addEventListener('pointermove',e=>ptr=at(e));
+game.addEventListener('pointerleave',()=>ptr=null);
+game.addEventListener('pointercancel',()=>ptr=null);
+game.addEventListener('pointerdown',e=>{ptr=at(e);for(const p of P){const dx=p.x-ptr.x,dy=p.y-ptr.y,d=Math.hypot(dx,dy)||1;if(d<220){const f=(1-d/220)*22;p.vx+=dx/d*f;p.vy+=dy/d*f}}});
+game.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr=null});
+document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const o of e.currentTarget.children)o.setAttribute('aria-pressed',o===b);
+document.getElementById('hello').textContent='';
+if(mode==='name'){word='YOUSAF';spell()}else P.forEach(p=>{p.hx=p.ox;p.hy=p.oy})});
+
+/* visitor's name, kept only on this screen */
+document.getElementById('nameform').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('visitor'),v=input.value.trim(),hello=document.getElementById('hello');
+if(!v){hello.textContent='Write your name first.';input.focus();return}
+word=v.toUpperCase();mode='name';for(const o of document.getElementById('modes').children)o.setAttribute('aria-pressed','false');spell();
+hello.textContent='Welcome, '+v+'! Your name is written in the stars.';input.blur();game.scrollIntoView({block:'nearest'})});
+
+/* views */
+const home=document.getElementById('home'),play=document.getElementById('play');
+function route(){const h=location.hash.slice(1),g=h==='playground';home.hidden=g;play.hidden=!g;if(g){initGame();scrollTo(0,0)}else if(h){const el=document.getElementById(h);el&&el.scrollIntoView()}}
+addEventListener('hashchange',route);
+let lw=innerWidth;addEventListener('resize',()=>{initSky();if(innerWidth!==lw){lw=innerWidth;if(!play.hidden)initGame()}});
+
+/* rotating role, 3D cards, copy */
+const roles=['Information Technology Specialist','Editor','Voiceover Artist','Manager'];let ri=0,ci=roles[0].length,del=true;const role=document.getElementById('role');
+function type(){ci+=del?-1:1;role.textContent=roles[ri].slice(0,ci)||'\u00a0';let w=del?30:65;if(!del&&ci>=roles[ri].length){del=true;w=1800}else if(del&&ci<=0){del=false;ri=(ri+1)%roles.length}setTimeout(type,w)}
+if(!calm)setTimeout(type,2000);
+if(!calm)document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-b.left)/b.width-.5)*8}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*8}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+document.getElementById('copy').addEventListener('click',e=>{const b=e.target,sel=()=>{getSelection().selectAllChildren(document.getElementById('mail'));b.textContent='Selected. Copy it now'};
+navigator.clipboard?navigator.clipboard.writeText('iamyousaf744@gmail.com').then(()=>b.textContent='Copied',sel):sel()});
+
+initSky();route();
+document.fonts&&document.fonts.load('400 100px Audiowide').then(()=>{if(!play.hidden&&mode==='name')spell()},()=>{});
+(function loop(t){drawSky(t||0);if(!play.hidden)drawGame();requestAnimationFrame(loop)})();
+</script>
+
+</html>
